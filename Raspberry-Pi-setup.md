@@ -66,3 +66,93 @@ When the pi is restarted, go to the main menu and open the Raspberry Pi Configur
 Select the Interfaces tab and ensure that everything is enabled except remote GPIO:
 
 <img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/pi-configuration-interfaces-annotated1.png">
+
+## Step 3: Open terminal
+Open the Raspberry Pi Terminal or use Putty. SSH using Windows
+## Step 4: update & upgrade
+```console
+sudo apt-get update
+sudo apt-get upgrade -y
+```
+## Step 5: Install all necessary packages
+Install for MQTT Broker
+```console
+sudo apt install -y mosquitto mosquitto-clients
+sudo systemctl enable mosquitto.service
+mosquitto -v
+hostname -I
+```
+Install for Node-red
+```console
+bash <(curl -sL https://raw.githubusercontent.com/node-red/linux-installers/master/deb/update-nodejs-and-nodered)
+sudo systemctl enable nodered.service
+node-red-restart
+```
+Install for hotspot
+```console
+sudo apt install hostapd -y
+sudo apt install dnsmasq -y
+sudo DEBIAN_FRONTEND=noninteractive apt install -y netfilter-persistent iptables-persistent
+```
+## Step 6: import nodes and flow in node red
+From the menu button (the three white stripes) on the top right of your Node-RED webpapge, click on ‘Manage palette’.
+This will change the palette menu on the left of your layout.
+From this new menu you can see what Nodes you currently have installed and you can install new Nodes.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/node%20red.png">
+
+To find new Nodes, click on the ‘Install’ tab (just under the red ‘Done’ button).
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/node%20red%202.png">
+
+There you can do a search for what you think the Node might be called. For the most part, they are pretty sensibly named. You are probably going to find the Node you are looking for, or not. Not every bit of software as a service or hardware has Node-RED Nodes built yet for them.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/node%20red%203.png">
+
+If you find what you want, click on the ‘Install’ button for that Node and wait till it is installed.
+In this screen shot, I have done a search for ‘ping’ and you can see that I have two different Ping nodes already installed and one not installed.
+The nodes that we neet to install are :
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/node%20red%204.png">
+
+## Step 7: install the wifi hotspot (Pi-Ap)
+To install the hotspot you need to copy this git repositry.
+```console
+git clone https://github.com/f1linux/pi-ap
+```
+Change working path to:
+```console
+cd pi-ap
+```
+because we need a hotspot without internet we need to edit the install.sh file a bit.
+```console
+sudo nano install.sh
+```
+edit eth0 to wlan0
+
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/install-sh.png">
+
+save and exit
+
+Edit default values in "variables.sh" file. Although pi-ap will probably "just-work" without changing anything (assuming you're not using same subnet as the Pi's 192.168.0.0/28 used to assign AP clients IPs). I really suggest you change at least the SSID & APWPASSWD variables:
+```console
+sudo nano variables.sh
+```
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/SSID%26PASS.png">
+save and exit
+
+now install the hotspot
+```console
+cd /pi-ap
+sudo chmod 755 install.sh
+
+# To run your script, enter:
+sudo ./install.sh
+```
+
+Press enter to make the hotspot.
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/enter.png">
+
+When the script is done the Rpi will reboot
+
+
