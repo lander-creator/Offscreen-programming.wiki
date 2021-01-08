@@ -58,5 +58,106 @@ We also need the pub subclient to communicate via the MQTT protocol.
 
 
 ## The code
+The full code can be found here: [Code](https://github.com/lander-creator/Offscreen-programming/raw/main/esp32_Base_Station.zip)
+
+The code for the base station consists of 4 tabs.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/arduino4tabs.png">
+
+To explain the code a bit, we are going to explain each tab.
+### Tab 1
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/arduinotab1.png">
+
+The first thing we will do is including some libraries. It provide your sketches with extra functionality.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/tab1lib.png">
+
+Then we will continue our code by defining some constants, more precisely the number of the Slave Select (SS) pin and the number of the reset pin. Taking in consideration the previous electric diagram, I’ve assigned the ESP32 pin 22 as reset pin and pin 21 as Slave Select pin, although I could have used others. We will need to create an object of class MFRC522, which will expose the methods we will need to interact with the RFID reader. We will passas inputs of the constructor both the ssPin and the resetPin variables we just defined.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/tab1rfid.png">
+
+Next we see the wifi ssid & password. The esp32 needs this to be able to connect to the raspberry pi hotspot and to be able to send its mqtt messages.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/tab1wifi.png">
+
+At mqtt id we enter a unique id for each base station. The topic must also always differ. Here you see as topic controlboard1, if you create a second base station it should come to topic controlboard2 and so on.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/tab1mqtt.png">
+
+At broker ip you have to enter the ip address of the raspberry pi. (default is 192.168.0.1)
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/tab1broker.png">
+
+At the GPIO pins you can see which hardware should be connected to which pin. In this way, the program also knows which pin to control.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/tab1gpio.png">
+
+The maximum steps (default 100) means that you record the maximum set number. This means your program can contain between 1 and 100 steps and play them. If you want to include more steps you have to increase the value of maxStep and entered.
+MaxStep & entered must have the same value.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/tab1maxStep.png">
+
+Variables means that they have no fixed values ​​but they change during the operation of the code.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/tab1maxvar.png">
+
+During setup, this piece of code is only played once, which includes starting the serial monitor, SPI and the rfid reader. It is also said here what is an input and what an output. The WiFi setup will be run through and the connection to the mqtt broker will be started.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/tab1setup.png">
+
+The void loop is repeated over and over. If the connection is lost, it will be reconnected, and void button function and rfid are always played.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/tab1loop.png">
+
+In the code below, the rfid reader always checks whether a card is present and reads the first character on block 4 of the rfid card. The reading is done once and the card must be out of reading range and back in to read 1 time again.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/tab1rfid1.png">
+
+When the card has been read, the number of the card is compared. If it matches 1 of the known functions, the step is saved and the variable stepnumber goes up 1 value. Then a new card can be scanned.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/tab1rfid2.png">
+
+### Tab 2
+In the second tab you will find the code for the scanned steps to save and replay
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/arduinotab2.png">
+
+In the void recording the read cards are stored in sequence using an array. When the maximum number of steps is reached, this will be displayed in the serial and the verification LEDs will not light up when a card is scanned.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/tab2record.png">
+
+With void replay, the recorded array of void record will be played again and you will see the numbers (which are linked to a function) in sequence and will play them again.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/tab2replay.png">
+
+### Tab 3
+Tab 3 contains the code of each function. this contains the visual led display and the code for sending an mqtt message.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/arduinotab3.png">
+
+The void below is 1 of the function voids, each of which represents a movement. Every movement void is structured the same with the exception of the mqtt message that is sent and the verification led that should light up.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/tab3voor.png">
+
+If the replay button is pressed, void Replay will be played. if nothing has been recorded, the replay led will blink.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/tab3replay.png">
+
+When the reset button is pressed the array entered is set to 0 just like the variable stepnumber.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/tab3reset.png">
+
+### Tab 4
+Tab 4 contains the code for the 2 wireless communication.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/arduinotab4.png">
+
+The first void is for connecting to wifi and retaining the second is for mqtt connection.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/tab4wifi.png">
+
+
+
 
 
