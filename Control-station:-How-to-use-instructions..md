@@ -1,4 +1,3 @@
-# Control station
 Now that the Raspberry pi is fully configured we can start using it. 
 
 The control station works as a "controller" and hotspot. Through the dashboard you can choose which base station the robot should listen to. The control station also creates its own WiFi hotspot to which all base stations and the robot automatically connect. By working like this you are not dependent on the local network and this system can therefore be used everywhere.
