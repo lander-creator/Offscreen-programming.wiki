@@ -2,6 +2,7 @@
 ## Tutorials
 * https://randomnerdtutorials.com/installing-the-esp32-board-in-arduino-ide-windows-instructions/
 * https://techtutorialsx.com/2017/11/01/esp32-rfid-printing-the-mfrc522-firmware-version/
+* https://lastminuteengineers.com/how-rfid-works-rc522-arduino-tutorial/
 * https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up
 * https://github.com/f1linux/pi-ap/wiki
 ## buy links
@@ -12,3 +13,5 @@
 * https://www.raspberrypi.org/products/raspberry-pi-4-model-b/?resellerType=home
 * https://www.raspberrypi.org/products/raspberry-pi-4-model-b/specifications/?resellerType=home
 * https://www.raspberrypi.org/downloads/raspberry-pi-os/
+* https://randomnerdtutorials.com/getting-started-with-esp32/
+* https://lastminuteengineers.com/how-rfid-works-rc522-arduino-tutorial/
