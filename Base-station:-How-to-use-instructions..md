@@ -7,3 +7,5 @@ Show the cards in the sequense that you want to the reader. The verification led
  When you have finished recording the desired sequence, press the replay button to play the recorded sequence. The replay led will light up and the verification leds will show the sequence. You can play the recorded sequence an infinite number of times.
 ## Reset
 If you want to make another recording, press the reset button. The reset led will flash as confirmation.
+
+![](https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/Aansluitschema-basisstationV1.jpg)
