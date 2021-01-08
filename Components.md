@@ -1,11 +1,12 @@
-# Raspberry Pi 4b with Raspberry Pi OS (previously called Raspbian)
+# Control station
+## Raspberry Pi 4b with Raspberry Pi OS (previously called Raspbian)
 <img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/raspberry.png" width="300">
 <img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/raspbian.png" width="400">
 
 The raspberry pi is the heart of the project. The various applications and scripts run on this and all hardware is connected to it, 
 Raspberry Pi OS (previously called Raspbian) is used for the operating system of the Raspberry Pi.
 
-## Specifications
+### Specifications
 <img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/specraspberry.png" width="500">
 
 * Broadcom BCM2711, Quad core Cortex-A72 (ARM v8) 64-bit SoC @ 1.5GHz
@@ -25,3 +26,46 @@ Raspberry Pi OS (previously called Raspbian) is used for the operating system of
 * 5V DC via GPIO header
 * Power over Ethernet (PoE) enabled (requires separate PoE HAT)
 * Operating temperature: 0 – 50 degrees C ambient
+
+# Base station
+## esp32
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/esp32.jpg">
+
+### Specifications – ESP32 DEVKIT V1 DOIT
+* Number of cores:	2 (dual core)
+* Wi-Fi:	2.4 GHz up to 150 Mbits/s
+* Bluetooth:	BLE (Bluetooth Low Energy) and legacy Bluetooth
+* Architecture:	32 bits
+* Clock frequency:	Up to 240 MHz
+* RAM:	512 KB
+* Pins:	30 or 36 (depends on the model)
+* Peripherals:	Capacitive touch, ADC (analog to digital converter), DAC (digital to analog converter), I2C (Inter-Integrated Circuit), UART (universal asynchronous receiver/transmitter), CAN 2.0 (Controller Area Netwokr), SPI (Serial Peripheral Interface), I2S (Integrated Inter-IC Sound), RMII (Reduced Media-Independent Interface), PWM (pulse width modulation), and more.
+### pinout
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/ESP32.png">
+
+
+## RC522 RFID module
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/RC522.jpg" width="500">
+
+The RC522 RFID Reader module is designed to create a 13.56MHz electromagnetic field that it uses to communicate with the RFID tags (ISO 14443A standard tags). The reader can communicate with a microcontroller over a 4-pin Serial Peripheral Interface (SPI) with a maximum data rate of 10Mbps. It also supports communication over I2C and UART protocols.
+
+The module comes with an interrupt pin. It is handy because instead of constantly asking the RFID module “is there a card in view yet? “, the module will alert us when a tag comes into its vicinity.
+
+### specifications:
+
+* Frequency Range: 	13.56 MHz ISM Band
+* Host Interface:	SPI / I2C / UART
+* Operating Supply Voltage:	2.5 V to 3.3 V
+* Max. Operating Current:	13-26mA
+* Min. Current(Power down):	10µA
+* Logic Inputs:	5V Tolerant
+* Read Range:	5 cm
+
+### Pinout
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/RC522-Pinout.png" width="400">
+
+
