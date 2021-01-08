@@ -8,7 +8,7 @@ To create a bootable balenaOS SD card, follow these steps:
 2. If you haven't already done so, insert your SD card into your computer. Etcher will automatically detect it. If you have more than one SD card inserted, you will need to select the appropriate one.
 3. Click the Flash! button.
 
-<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/etcher.gif">
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/etcher.gif">
 
 Etcher will prepare a bootable SD card and validate that it was flashed correctly. This can take roughly 3 or more minutes, depending on the quality of your SD card. You'll receive a notification when it completes, and Etcher will safely eject the SD card for you.
 
@@ -16,35 +16,35 @@ Etcher will prepare a bootable SD card and validate that it was flashed correctl
 
 Insert the SD card into your Raspberry Pi 4. Now power up the Raspberry Pi 4 by inserting the USB-C cable.
 
-<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/insert-sd.gif">
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/insert-sd.gif">
 
 ## Step 2: Start Raspberry Pi
 Plug the power supply into a socket and connect it to your Raspberry Pi’s power port.
 You should see a red LED light up on the Raspberry Pi, which indicates that Raspberry Pi is connected to power. As it starts up (this is also called booting), you will see raspberries appear in the top left-hand corner of your screen.
 
-<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/raspberries.png">
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/raspberries.png">
 
 After a few seconds the Raspberry Pi OS desktop will appear.
 
-<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/pi-desktop.png">
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/pi-desktop.png">
 
 When you start your Raspberry Pi for the first time, the Welcome to Raspberry Pi application will pop up and guide you through the initial setup.
 
-<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/piwiz.png">
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/piwiz.png">
 
 Click on Next to start the setup.
 
 Set your Country, Language, and Timezone, then click on Next again.
 
-<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/piwiz2.PNG">
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/piwiz2.PNG">
 
 Enter a new password for your Raspberry Pi and click on Next.
 
-<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/piwiz3.PNG">
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/piwiz3.PNG">
 
 Connect to your wireless network by selecting its name, entering the password, and clicking on Next.
 
-<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/piwiz4.PNG">
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/piwiz4.PNG">
 
 **Note:** If your model of Raspberry Pi doesn’t have wireless connectivity, you won’t see this screen.
 
@@ -52,20 +52,20 @@ Connect to your wireless network by selecting its name, entering the password, a
 
 Click on Next, and let the wizard check for updates to Raspberry Pi OS and install them (this might take a little while).
 
-<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/piwiz6.PNG">
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/piwiz6.PNG">
 
 Click on Restart to finish the setup.
 **Note:** You will only need to reboot if that’s necessary to complete an update.
 
-<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/piwiz7b.png">
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/piwiz7b.png">
 
 When the pi is restarted, go to the main menu and open the Raspberry Pi Configuration tool.
 
-<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/pi-configuration-menu.png">
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/pi-configuration-menu.png">
 
 Select the Interfaces tab and ensure that everything is enabled except remote GPIO:
 
-<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/pi-configuration-interfaces-annotated1.png">
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/pi-configuration-interfaces-annotated1.png">
 
 ## Step 3: Open terminal
 Open the Raspberry Pi Terminal or use Putty. SSH using Windows
@@ -95,6 +95,12 @@ sudo apt install dnsmasq -y
 sudo DEBIAN_FRONTEND=noninteractive apt install -y netfilter-persistent iptables-persistent
 ```
 ## Step 6: import nodes and flow in node red
+With Node-RED running, open the editor in a web browser.
+
+If you are using a browser on the same computer that is running Node-RED, you can access it with the url: http://localhost:1880.
+
+If you are using a browser on another computer, you will need to use the ip address of the computer running Node-RED: `http://<ip-address>:1880`.
+
 From the menu button (the three white stripes) on the top right of your Node-RED webpapge, click on ‘Manage palette’.
 This will change the palette menu on the left of your layout.
 From this new menu you can see what Nodes you currently have installed and you can install new Nodes.
@@ -130,7 +136,7 @@ sudo nano install.sh
 ```
 edit eth0 to wlan0
 
-<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/install-sh.png">
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/install-sh.png">
 
 save and exit
 
@@ -138,7 +144,7 @@ Edit default values in "variables.sh" file. Although pi-ap will probably "just-w
 ```console
 sudo nano variables.sh
 ```
-<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/SSID%26PASS.png">
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/SSID%26PASS.png">
 save and exit
 
 now install the hotspot
@@ -151,7 +157,7 @@ sudo ./install.sh
 ```
 
 Press enter to make the hotspot.
-<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/enter.png">
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/enter.png">
 
 When the script is done the Rpi will reboot
 
