@@ -1,5 +1,6 @@
 # On this page you will find all sources used for this project.
 ## Tutorials
+* https://randomnerdtutorials.com/installing-the-esp32-board-in-arduino-ide-windows-instructions/
 * https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up
 * https://github.com/f1linux/pi-ap/wiki
 ## buy links
