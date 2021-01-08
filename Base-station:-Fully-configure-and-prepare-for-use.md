@@ -47,5 +47,16 @@ Plug the ESP32 board to your computer. With your Arduino IDE open, follow these 
 
 <img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/esp7.jpg">
 
+## Step 4: install the necessary libraries
+To access the library manager in the Arduino IDE and install the mentioned library, you simply need to go to sketch ->Include library – > Manage libraries. On the popup that opens, just search for “rfid” and install the one highlighted in the figure below.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/rfidlib.png">
+
+We also need the pub subclient to communicate via the MQTT protocol.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/pubsubclient.jpg">
+
+
+## The code
 
 
