@@ -134,17 +134,17 @@ After we have installed the necessary nodes we can import the flow.
 
 After importing you will see do flow, to activate it we still have to click Deploy.
 
-<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/imported%20flow.png">
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/nodered.PNG">
 
 
 After we have pressed Deploy you will see the nodes display their status. If everything shows connected, everything is done correctly.
 
-<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/node%20red%20flow.png">
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/flow.PNG">
 
 
 Now that everything is connected, we can test the dashboard. You do this by going to: http://localhost:1880/ui or `http://<ip-address>:1880/ui`.
 
-<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/nodedash.png">
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/Dashboard.PNG">
 
 Now that the dashboard is also working, we can start on the last step: raspberry pi hotspot.
 
