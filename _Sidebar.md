@@ -7,6 +7,11 @@
 
 * **Fully configure and prepare for use**
   * [Control station](https://github.com/lander-creator/Offscreen-programming/wiki/Control-station:-Fully-configure-and-prepare-for-use)
+    * [Getting Started](https://github.com/lander-creator/Offscreen-programming/wiki/Control-station:-Fully-configure-and-prepare-for-use#getting-started)
+    * [install the programs](https://github.com/lander-creator/Offscreen-programming/wiki/Control-station:-Fully-configure-and-prepare-for-use#step-3-open-terminal)
+    * [import nodes and flow in node red](https://github.com/lander-creator/Offscreen-programming/wiki/Control-station:-Fully-configure-and-prepare-for-use#step-6-import-nodes-and-flow-in-node-red)
+    * [install the wifi hotspot (Pi-Ap)](https://github.com/lander-creator/Offscreen-programming/wiki/Control-station:-Fully-configure-and-prepare-for-use#step-7-install-the-wifi-hotspot-pi-ap)
+
   * [Base station](https://github.com/lander-creator/Offscreen-programming/wiki/Base-station:-Fully-configure-and-prepare-for-use)
     * [Getting Started](https://github.com/lander-creator/Offscreen-programming/wiki/Base-station:-Fully-configure-and-prepare-for-use#getting-started)
     * [The Code](https://github.com/lander-creator/Offscreen-programming/wiki/Base-station:-Fully-configure-and-prepare-for-use#the-code)
