@@ -7,7 +7,9 @@
   * [What is MQTT?](https://github.com/lander-creator/Offscreen-programming/wiki/What-is-...-%3F#what-is-mqtt)
     * [ How It Works](https://github.com/lander-creator/Offscreen-programming/wiki/What-is-...-%3F#mqtt-basic-concepts)
   * [What is NodeRed?](https://github.com/lander-creator/Offscreen-programming/wiki/What-is-...-%3F#what-is-nodered)
-    
+    *[Browser-based flow editing](https://github.com/lander-creator/Offscreen-programming/wiki/What-is-...-%3F#browser-based-flow-editing)
+    *[Built on Node.js](https://github.com/lander-creator/Offscreen-programming/wiki/What-is-...-%3F#built-on-nodejs)
+    *[Social Development](https://github.com/lander-creator/Offscreen-programming/wiki/What-is-...-%3F#social-development)
 * **How to use instructions**
   * [Control station](https://github.com/lander-creator/Offscreen-programming/wiki/Control-station:-How-to-use-instructions.)
   * [Base station](https://github.com/lander-creator/Offscreen-programming/wiki/Base-station:-How-to-use-instructions.)
