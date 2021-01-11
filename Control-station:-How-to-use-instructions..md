@@ -1,9 +1,9 @@
 The control station works as a "controller" and hotspot. Through the dashboard you can choose which base station the robot should listen to. The control station also creates its own WiFi hotspot to which all base stations and the robot automatically connect. By working like this you are not dependent on the local network and this system can therefore be used everywhere.
 
 ## Instructions
-## Step 1: Connect to Rpi wifi
+## Step 1: Connect to Robot-WiFi
 First we need to connect to the raspberry pi wifi hotspot.
-Search for available WiFi networks and connect to the Raspberry Pi (default SSID: Rpi-WiFi, password: 123456789)
+Search for available WiFi networks and connect to the Raspberry Pi (default SSID: Robot-WiFi, password: 123456789)
 
 <img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/wifi1.png">
 
