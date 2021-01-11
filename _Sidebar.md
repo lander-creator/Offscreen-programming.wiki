@@ -25,8 +25,9 @@
       * [Tab 2](https://github.com/lander-creator/Offscreen-programming/wiki/Base-station:-Fully-configure-and-prepare-for-use#tab-2)
       * [Tab 3](https://github.com/lander-creator/Offscreen-programming/wiki/Base-station:-Fully-configure-and-prepare-for-use#tab-3)
       * [Tab 4](https://github.com/lander-creator/Offscreen-programming/wiki/Base-station:-Fully-configure-and-prepare-for-use#tab-4)
+  * [Robot](https://github.com/lander-creator/Offscreen-programming/wiki/Robot:-Fully-configure-and-prepare-for-use)
   * [RFID card writer](https://github.com/lander-creator/Offscreen-programming/wiki/RFID-card-writer:-Fully-configure-and-prepare-for-use)
-
+  
 * [**Used sources**](https://github.com/lander-creator/Offscreen-programming/wiki/used-sources)
   * [Tutorials](https://github.com/lander-creator/Offscreen-programming/wiki/used-sources#tutorials)
   * [Where to buy?](https://github.com/lander-creator/Offscreen-programming/wiki/used-sources#buy-links)
