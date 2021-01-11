@@ -1,5 +1,12 @@
 # [**Home**](https://github.com/lander-creator/Offscreen-programming/wiki)
 * [**Components**](https://github.com/lander-creator/Offscreen-programming/wiki/Components)
+* [**What is ...?**](https://github.com/lander-creator/Offscreen-programming/wiki/What-is-...-%3F)
+  * [What is RFID?](https://github.com/lander-creator/Offscreen-programming/wiki/What-is-...-%3F#what-is-rfid)
+    * [RFID technology & how it works](https://github.com/lander-creator/Offscreen-programming/wiki/What-is-...-%3F#what-is-rfid-technology-and-how-does-it-work)
+    * [MIFARE Classic 1K Memory Layout](https://github.com/lander-creator/Offscreen-programming/wiki/What-is-...-%3F#mifare-classic-1k-memory-layout)
+  * [What is MQTT?]()
+    * [MQTT protocol & How It Works]()
+    * []()
 
 * **How to use instructions**
   * [Control station](https://github.com/lander-creator/Offscreen-programming/wiki/Control-station:-How-to-use-instructions.)
