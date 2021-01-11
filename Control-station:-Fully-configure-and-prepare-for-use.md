@@ -68,7 +68,7 @@ Select the Interfaces tab and ensure that everything is enabled except remote GP
 <img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/pi-configuration-interfaces-annotated1.png">
 
 ## Step 3: Open terminal
-Open the Raspberry Pi Terminal or use Putty. SSH using Windows
+Open the Raspberry Pi Terminal or use Putty. [SSH using Windows](https://www.raspberrypi.org/documentation/remote-access/ssh/windows.md)
 ## Step 4: update & upgrade
 ```console
 sudo apt-get update
