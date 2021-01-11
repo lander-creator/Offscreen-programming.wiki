@@ -167,11 +167,13 @@ edit eth0 to wlan0
 
 save and exit
 
-Edit default values in "variables.sh" file. Although pi-ap will probably "just-work" without changing anything (assuming you're not using same subnet as the Pi's 192.168.0.0/28 used to assign AP clients IPs). I really suggest you change at least the SSID & APWPASSWD variables:
+Edit default values in "variables.sh" file. Although pi-ap will probably "just-work" without changing anything (assuming you're not using same subnet as the Pi's 192.168.0.0/28 used to assign AP clients IPs). Change the SSID & APWPASSWD variables:
 ```console
 sudo nano variables.sh
 ```
 <img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/SSID%26PASS.png">
+
+ _**!!!!! Change ssid to Robot-WiFi and password to 123456789 !!!!!**_
 save and exit
 
 now install the hotspot
