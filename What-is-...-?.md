@@ -37,3 +37,65 @@ Also The Block 0 of sector 0 is known as Manufacturer Block/Manufacturer Data co
 <img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/MFRC522-Library-DumpInfo-Manufacturer-Block.png">
 
 
+
+# What is MQTT?
+MQTT stands for Message Queuing Telemetry Transport.
+It is a lightweight publish and subscribe system where you can publish and receive messages as a client.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/publish-and-subscribe.jpg">
+
+MQTT is a simple messaging protocol, designed for constrained devices with low-bandwidth. So, it’s the perfect solution for Internet of Things applications. MQTT allows you to send commands to control outputs, read and publish data from sensor nodes and much more.
+
+Therefore, it makes it really easy to establish a communication between multiple devices.
+
+## MQTT Basic Concepts
+In MQTT there are a few basic concepts that you need to understand:
+
+* Publish/Subscribe
+* Messages
+* Topics
+* Broker
+
+### MQTT – Publish/Subscribe
+The first concept is the publish and subscribe system. In a publish and subscribe system, a device can publish a message on a topic, or it can be subscribed to a particular topic to receive messages
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/publish-subscribe.png">
+
+* For example Device 1 publishes on a topic.
+* Device 2 is subscribed to the same topic as device 1 is publishing in.
+* So, device 2 receives the message.
+
+### MQTT – Messages
+Messages are the information that you want to exchange between your devices. Whether it’s a command or data.
+
+### MQTT – Topics
+Another important concept are the topics. Topics are the way you register interest for incoming messages or how you specify where you want to publish the message.
+
+Topics are represented with strings separated by a forward slash. Each forward slash indicates a topic level. Here’s an example on how you would create a topic for a lamp in your home office:
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/5mqtt-topics.jpg">
+
+**Note**: topics are case-sensitive, which makes these two topics different:
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/7case-sensitive-300x188.jpg">
+
+If you would like to turn on a lamp in your home office using MQTT you can imagine the following scenario:
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/publish-subscribe-example.png">
+
+1. You have a device that publishes “on” and “off” messages on the home/office/lamp topic.
+2. You have a device that controls a lamp (it can be an ESP32, ESP8266, or any other board). The ESP32 that controls your lamp, is subscribed to that topic: home/office/lamp.
+3. So, when a new message is published on that topic, the ESP32 receives the “on” or “off” message and turns the lamp on or off.
+This first device, can be an ESP32, an ESP8266, or an Home Automation controller platform like Node-RED, Home Assistant, Domoticz, or OpenHAB, for example.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/device1.png">
+
+### MQTT – Broker
+At last, you also need to be aware of the term broker.
+
+The broker is primarily responsible for receiving all messages, filtering the messages, decide who is interested in them and then publishing the message to all subscribed clients.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/mqtt_broker.png">
+
+There are several brokers you can use. In our project we use the Mosquitto broker which can be installed in the Raspberry Pi. Alternatively, you can use a cloud MQTT broker.
+
