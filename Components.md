@@ -69,3 +69,17 @@ The module comes with an interrupt pin. It is handy because instead of constantl
 <img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/RC522-Pinout.png" width="400">
 
 
+## LED
+We need 6 LEDs for 1 base station. 1 red for recording status, 1 yellow for replay status and 4 green for input verification.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/led.png">
+
+## Push Button
+The base station requires 2 push buttons. There is 1 left to reset and the other to play the recording.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/push.jpg">
+
+## Resistor
+We also need resistors for the push buttons and the LEDs. The resistors have a value of 2200 Ohm. In total we need 8 resistors/board.
+
+<img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/resistor.jpg">
