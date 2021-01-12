@@ -235,3 +235,4 @@ location  / {
 
         }
 ```
+![](https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/defaultfile.PNG)
