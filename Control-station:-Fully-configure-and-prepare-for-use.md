@@ -94,6 +94,11 @@ sudo apt install hostapd -y
 sudo apt install dnsmasq -y
 sudo DEBIAN_FRONTEND=noninteractive apt install -y netfilter-persistent iptables-persistent
 ```
+Install for Proxy
+```console
+sudo apt-get install nginx
+```
+
 ## Step 6: import nodes and flow in node red
 With Node-RED running, open the editor in a web browser.
 
@@ -189,5 +194,7 @@ Press enter to make the hotspot.
 <img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/enter.png">
 
 When the script is done the Rpi will reboot
+
+## Step 8: Setup Proxy
 
 
