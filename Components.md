@@ -1,3 +1,27 @@
+ # Component list
+## Base station
+ Component | Amount  
+------|---------
+esp32 | 1
+RFID MFRC522 | 1
+push buttons | 2
+LED's | 6
+resistors | 8
+
+## control station
+ Component | Amount  
+------|---------
+Raspberry Pi 4b with Raspberry Pi OS (previously called Raspbian) | 1
+16GB or larger microSD card | 1
+
+## Robot
+the robot is now simulated via xojo and an arduino nano IoT with LEDs
+
+ Component | Amount  
+------|---------
+Arduino nano 33 iot | 1
+LED's | 4
+
 # Control station
 ## Raspberry Pi 4b with Raspberry Pi OS (previously called Raspbian)
 <img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/raspberry.png" width="300">
