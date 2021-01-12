@@ -4,6 +4,7 @@ You make a choice between the different base stations via the control station. T
 
 ## Components
 For information about the components used and how much of each component you need. You will find this in the components section.
+
 [More information about the components](https://github.com/lander-creator/Offscreen-programming/wiki/Components)
 
 ## What is ...?
