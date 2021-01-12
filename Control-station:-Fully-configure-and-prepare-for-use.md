@@ -197,4 +197,41 @@ When the script is done the Rpi will reboot
 
 ## Step 8: Setup Proxy
 
+To avoid that users need to put the port number in the url when browsing to the dashboard we are gonna setup a reverse proxy, wich will direct http requests to the nodered service. To do this we're using the nginx webserver. If nginx is installed go to the sites available configuration file.
 
+```console
+cd /etc/nginx/sites-available/ 
+```
+
+Open the default file.
+
+```console
+sudo nano default 
+```
+
+Add the following lines to the file:
+
+```console
+location  / {
+                proxy_set_header Host $http_host;
+                proxy_set_header X-Real-IP $remote_addr;
+                proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                proxy_set_header X-Forwarded-Proto $scheme;
+                proxy_http_version 1.1;
+                proxy_set_header Upgrade $http_upgrade;
+                proxy_set_header Connection "upgrade";
+                proxy_pass "http://127.0.0.1:1880";
+        }
+
+        location /socket.io {
+                proxy_set_header Host $http_host;
+                proxy_set_header X-Real-IP $remote_addr;
+                proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                proxy_set_header X-Forwarded-Proto $scheme;
+                proxy_http_version 1.1;
+                proxy_set_header Upgrade $http_upgrade;
+                proxy_set_header Connection "upgrade";
+                proxy_pass "http://127.0.0.1:1880";
+
+        }
+```
