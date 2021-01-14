@@ -118,6 +118,168 @@ When the card has been read, the number of the card is compared. If it matches 1
 
 <img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/tab1rfid2.png">
 
+**The code of tab 1**
+
+```console
+/*
+ Record and Replay of the recorded sequence with 4 rfid Tags.
+
+ INSTRUCTIONS
+ 1, show the tags in the sequence you want, It will be automatically saved.
+ 2, The default maximum steps are 10. 
+ 3, if you want to play the recorded sequence press the play button. (the memory led turns on)
+ 4, the recording will be saved until you press the reset button.(red will flash and memory led turn off)
+ 5, Now you can play a new sequence.
+*/
+// library
+#include <WiFi.h>
+#include <PubSubClient.h>
+#include <SPI.h>
+#include <MFRC522.h>
+//-------------------------------------------------------------------------------
+//                              RFID
+#define SS_PIN 21
+#define RST_PIN 22
+MFRC522 mfrc522(SS_PIN, RST_PIN);   // Create MFRC522 instance.
+MFRC522::MIFARE_Key key;
+MFRC522::StatusCode status;
+//-------------------------------------------------------------------------------
+//                              WiFi
+const char* ssid = "Robot-WiFi";   // name of your WiFi network
+const char *password = "123456789"; // password of the WiFi network
+//-------------------------------------------------------------------------------
+//                         MQTT ID & TOPIC
+const char *ID = "Robot";  // Name of our device, must be unique
+const char *TOPIC1 = "controlBoard1";  // Topic to subcribe to
+//-------------------------------------------------------------------------------
+//                            broker IP
+IPAddress broker(192,168,0,1); // IP address of your MQTT broker eg. 192.168.1.50
+WiFiClient wclient;
+PubSubClient client(wclient); // Setup MQTT client
+//-------------------------------------------------------------------------------
+                            //GPIO-PINS
+//input 
+const int playbutton = 26; //play the array
+const int resetbutton = 25; //reset entered sequence
+//output
+const int LED[] = {33,14,13,32}; //Control led input(33=voor, 14=achter, 13=links, 32=rechts)
+const int memoryLed = 27; //green LED is pin 27
+const int Red = 12; //red LED is on pin 12
+//-------------------------------------------------------------------------------
+//                     Maximum steps for recording
+int MAXStep = 100; //MAXStep & entered must be the same number.
+int entered[100];              
+//-------------------------------------------------------------------------------
+//                            Variables
+void checkEntered1(int button);                
+int buttonPushCounter = 0;   // counter for the number of button presses
+int maximumSteps = 0;
+int stepnumber = 0;
+int replay = 0;
+int one = 1;
+//-------------------------------------------------------------------------------
+                
+void setup(){ //run once at sketch startup
+  Serial.begin(9600); //begin Serial
+  
+  // RFID setup
+  SPI.begin();                                                  // Init SPI bus
+  mfrc522.PCD_Init();                                              // Init MFRC522 card
+  Serial.println(F("Read personal data on a MIFARE PICC:"));    //shows in serial that it is ready to read
+
+  pinMode(playbutton, INPUT); //playbutton is an input
+  digitalWrite(playbutton,HIGH);
+  pinMode(resetbutton, INPUT); //resetbutton is an input
+  digitalWrite(resetbutton,HIGH);
+  pinMode(Red, OUTPUT); //the red LED is an output
+  pinMode(memoryLed, OUTPUT); // the memoryLed is an output
+  digitalWrite(Red, LOW); //turn the red LED on
+  for (int i = 0; i < 9;i++){   //work through the first 10 steps 
+    Serial.println(entered[i]); //print 10 elements of the entered[]
+                                //Allow the control leds to work properly 
+    pinMode(LED[i],OUTPUT);
+  }
+  //run setup wifi
+  setup_wifi(); // Connect to network
+  client.setServer(broker, 1883);
+}
+
+void loop(){
+  // mqtt (re)connect
+  if (!client.connected())  // Reconnect if connection is lost
+  {
+    reconnect();
+  }
+  client.loop();
+  buttonfunctie();
+  rfid();
+}
+
+void rfid(){
+// begin RFID
+// Look for new cards
+ // Prepare key - all keys are set to FFFFFFFFFFFFh at chip delivery from the factory.
+  for (byte i = 0; i < 6; i++) key.keyByte[i] = 0xFF;
+   
+  byte block;
+  byte len;
+  // Reset the loop if no new card present on the sensor/reader. This saves the entire process when idle.
+  if ( ! mfrc522.PICC_IsNewCardPresent()) {
+    return;
+  } 
+  // Select one of the cards
+  if ( ! mfrc522.PICC_ReadCardSerial()) {
+    return;
+  } 
+  Serial.println(F("**Card Detected:**")); 
+  byte buffer1[18]; 
+  block = 4;
+  len = 18;
+ 
+  status = mfrc522.PCD_Authenticate(MFRC522::PICC_CMD_MF_AUTH_KEY_A, 4, &key, &(mfrc522.uid));
+  if (status != MFRC522::STATUS_OK) {
+    Serial.print(F("Authentication failed: "));
+    Serial.println(mfrc522.GetStatusCodeName(status));
+  } 
+  status = mfrc522.MIFARE_Read(block, buffer1, &len);
+  if (status != MFRC522::STATUS_OK) {
+    Serial.print(F("Reading failed: "));
+    Serial.println(mfrc522.GetStatusCodeName(status));
+  }
+   
+  String value = "";
+  for (uint8_t i = 0; i < 1; i++) //Looks only to the first caracter in the message.
+  {                               //If the message on the card has more caracters replace the 1.
+      value += (char)buffer1[i];    
+  }
+  value.trim();
+  Serial.println(value); 
+  mfrc522.PICC_HaltA();
+  mfrc522.PCD_StopCrypto1();
+
+  if (value == "1"){ //if button1 is pressed
+    StepRecording(1); //call checkEntered and pass it a 1
+    stepnumber ++;  
+    delay(250);//wait, needed for correct functioning, otherwise
+  }
+  else if (value == "2"){ //if button2 is pressed
+    StepRecording(2); //call checkEntered1 and pass it a 2
+    stepnumber ++;   
+    delay(250); //wait  
+  }
+  else if (value == "3"){ //if button3 is pressed
+    StepRecording(3); //call checkEntered1 and pass it a 3
+    stepnumber ++;   
+    delay(250); //wait  
+  }
+  else if (value == "4"){ //if button4 is pressed
+    StepRecording(4); //call checkEntered1 and pass it a 4
+    stepnumber ++;  
+    delay(250); //wait  
+  }
+   Serial.println(F("\n**End Reading**\n"));
+}
+```
 ### Tab 2
 In the second tab you will find the code for the scanned steps to save and replay
 
@@ -130,6 +292,51 @@ In the void recording the read cards are stored in sequence using an array. When
 With void replay, the recorded array of void record will be played again and you will see the numbers (which are linked to a function) in sequence and will play them again.
 
 <img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/tab2replay.png">
+
+
+**The code of tab 2**
+```console
+void StepRecording(int button){ //check the first element of the entered[] array
+  if (replay == 1 || maximumSteps == 1){
+    digitalWrite(LED[button-1],LOW);} 
+  else{
+    digitalWrite(LED[button-1],HIGH);
+    delay(200);
+    digitalWrite(LED[button-1],LOW);
+    if (entered[stepnumber] != 0){ //if it is not a zero, i.e. it has already been inputted  
+      }
+    if(entered[stepnumber] == 0){ //if it is zero, i.e. if it hasn't been defined with a button yet
+      entered[stepnumber] = button; //set the first element as the button that has been pressed
+      Serial.print(stepnumber);Serial.print(": ");Serial.println(entered[stepnumber]); //for debugging
+    } 
+  }
+  if (stepnumber == MAXStep){
+    maximumSteps = 1;
+    Serial.print("MAX steps ");
+  }
+}
+
+void Replay(){
+  digitalWrite(memoryLed,HIGH);
+  replay = 1;
+  for (int i = 0; i < stepnumber; i++){ //these lines play the recorded steps
+    Serial.println(entered[i]);
+    delay(10);
+  
+    if ((entered[i]== 1)){vooruit();}
+    else if ((entered[i]== 2)){achteruit();}
+    else if ((entered[i]== 3)){links();}
+    else if ((entered[i]== 4)){rechts();}
+    if (digitalRead(resetbutton) == HIGH){
+      entered_reset();
+      break;
+    }
+  }
+   
+  loop(); //return to loop() (not really necessary)
+  close_all();
+  } 
+```
 
 ### Tab 3
 Tab 3 contains the code of each function. this contains the visual led display and the code for sending an mqtt message.
@@ -148,6 +355,105 @@ When the reset button is pressed the array entered is set to 0 just like the var
 
 <img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/tab3reset.png">
 
+
+**The code of tab 3**
+
+```console
+void vooruit(){
+  digitalWrite(Red, LOW); // turn the red LED off
+  digitalWrite(LED[0],HIGH);
+  delay(500); //wait for a bit
+  digitalWrite(LED[0],LOW);
+  delay(500); //wait for a bit
+  char* message = "voor";
+  int length = strlen(message);
+  boolean retained = true;
+  client.publish(TOPIC1,(byte*)message,length,retained);
+  Serial.println((String)TOPIC1 + " => V");
+}
+void achteruit(){
+  digitalWrite(Red, LOW); // turn the red LED off
+  digitalWrite(LED[1],HIGH);
+  delay(500); //wait for a bit
+  digitalWrite(LED[1],LOW);
+  delay(500); //wait for a bit
+  char* message = "achter";
+  int length = strlen(message);
+  boolean retained = true;
+  client.publish(TOPIC1,(byte*)message,length,retained);
+  Serial.println((String)TOPIC1 + " => A"); 
+}
+void links(){
+  digitalWrite(Red, LOW); // turn the red LED off
+  digitalWrite(LED[2],HIGH);
+  delay(500); //wait for a bit
+  digitalWrite(LED[2],LOW);
+  delay(500); //wait for a bit
+  char* message = "links";
+  int length = strlen(message);
+  boolean retained = true;
+  client.publish(TOPIC1,(byte*)message,length,retained);
+  Serial.println((String)TOPIC1 + " => L");
+}
+void rechts(){
+  digitalWrite(Red, LOW); // turn the red LED off
+  digitalWrite(LED[3],HIGH);
+  delay(500); //wait for a bit
+  digitalWrite(LED[3],LOW);
+  delay(500); //wait for a bit
+  char* message = "rechts";
+  int length = strlen(message);
+  boolean retained = true;
+  client.publish(TOPIC1,(byte*)message,length,retained);
+  Serial.println((String)TOPIC1 + " => R");
+}
+void buttonfunctie(){
+ if (entered[0] != 0 && digitalRead(playbutton) == HIGH){
+    Replay(); //call the Replay function
+ }
+ else if (entered[0] == 0 && digitalRead(playbutton) == HIGH){
+  digitalWrite(memoryLed, HIGH);
+  delay(50);
+  digitalWrite(memoryLed, LOW);
+  delay(50);
+  digitalWrite(memoryLed, HIGH);
+  delay(50);
+  digitalWrite(memoryLed, LOW);
+ }
+ if (digitalRead(resetbutton) == HIGH){
+    entered_reset(); //call the entered_reset function 
+ }
+}
+void entered_reset(){
+  digitalWrite(memoryLed,LOW);    
+  digitalWrite(Red,HIGH); 
+  digitalWrite(Red,LOW);
+  delay(100);
+  digitalWrite(Red,HIGH);
+  delay(100);
+  digitalWrite(Red,LOW);
+  Serial.println("Red OFF");
+  for (int i = 0; i < stepnumber; i++){ //this next loop is for debugging
+    entered[i] = 0;
+  }
+  maximumSteps = 0;
+  replay = 0;
+  stepnumber = 0;
+  char* message = "reset";
+  int length = strlen(message);
+  boolean retained = true;
+  client.publish(TOPIC1,(byte*)message,length,retained);
+  Serial.println((String)TOPIC1 + " => RST");    
+}
+
+void close_all(){
+  digitalWrite(LED[0],LOW);
+  digitalWrite(LED[1],LOW);
+  digitalWrite(LED[2],LOW);
+  digitalWrite(LED[3],LOW);
+}
+```
+
 ### Tab 4
 Tab 4 contains the code for the 2 wireless communication.
 
@@ -157,7 +463,47 @@ The first void is for connecting to wifi and retaining the second is for mqtt co
 
 <img src="https://github.com/lander-creator/Offscreen-programming/blob/main/Pictures/tab4wifi.png">
 
+**The code of tab 4**
 
+```console
+// Connect to WiFi network
+void setup_wifi() {
+  Serial.print("\nConnecting to ");
+  Serial.println(ssid);
+
+  WiFi.begin(ssid, password); // Connect to network
+
+  while (WiFi.status() != WL_CONNECTED) { // Wait for connection
+    delay(500);
+    Serial.print(".");
+  }
+
+  Serial.println();
+  Serial.println("WiFi connected");
+  Serial.print("IP address: ");
+  Serial.println(WiFi.localIP());
+}
+
+// Reconnect to client
+void reconnect() {
+  // Loop until we're reconnected
+  while (!client.connected()) {
+    Serial.print("Attempting MQTT connection...");
+    // Attempt to connect
+    if (client.connect(ID)) {
+      Serial.println("connected");
+      Serial.print("Publishing to: ");
+      Serial.println(TOPIC1);
+      Serial.println('\n');
+
+    } else {
+      Serial.println(" try again in 5 seconds");
+      // Wait 5 seconds before retrying
+      delay(5000);
+    }
+  }
+}
+```
 
 
 
