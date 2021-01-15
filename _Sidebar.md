@@ -13,7 +13,7 @@
 * **How to use instructions**
   * [Control station](https://github.com/lander-creator/Offscreen-programming/wiki/Control-station:-How-to-use-instructions.)
   * [Base station](https://github.com/lander-creator/Offscreen-programming/wiki/Base-station:-How-to-use-instructions.)
-
+  * [RFID card writer](https://github.com/lander-creator/Offscreen-programming/wiki/RFID-card-writer:-How-to-use-instructions.)
 * **Fully configure and prepare for use**
   * [Control station](https://github.com/lander-creator/Offscreen-programming/wiki/Control-station:-Fully-configure-and-prepare-for-use)
     * [Getting Started](https://github.com/lander-creator/Offscreen-programming/wiki/Control-station:-Fully-configure-and-prepare-for-use#getting-started)
